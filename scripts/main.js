@@ -1,6 +1,7 @@
 import { SceneLootApp } from "./lootApp.js";
 import { IngredientHandApp } from "./hand/ingredientHandApp.js";
 import { IngredientCollector } from "./hand/ingredientCollector.js";
+import { LootBannerHud } from "./hand/lootBanner.js";
 import { LootEyeApp } from "./eye/lootEyeApp.js";
 import { LootSourcesMenu } from "./settingsMenu.js";
 
@@ -146,27 +147,154 @@ Hooks.once("init", () => {
         },
         default: "thm"
     });
+
+    game.settings.register("scene-loot-spawner", "bannerEnabled", {
+        name: "Включить всплывающее окно добычи",
+        hint: "Показывать стильную RPG-плашку при нахождении предмета в Руке Лута.",
+        scope: "client",
+        config: true,
+        type: Boolean,
+        default: true
+    });
+
+    game.settings.registerMenu("scene-loot-spawner", "bannerPositionConfig", {
+        name: "Позиция окна добычи",
+        label: "📍 Назначить положение подсказки",
+        hint: "Интерактивный режим: перетащите призрак плашки в любое удобное место экрана.",
+        icon: "fas fa-arrows-alt",
+        type: class extends FormApplication {
+            render() {
+                LootBannerHud.startGhostCalibration();
+                return this;
+            }
+        },
+        restricted: false
+    });
+
+    game.settings.register("scene-loot-spawner", "bannerPosition", {
+        name: "Стандартное расположение окна",
+        hint: "Используется, если не заданы персональные координаты перетаскиванием.",
+        scope: "client",
+        config: true,
+        type: String,
+        choices: {
+            "top-left": "Сверху слева (с отступом от панели инструментов)",
+            "top-right": "Сверху справа (с отступом от сайдбара)",
+            "bottom-center": "Снизу по центру (над хотбаром)",
+            "bottom-right": "Снизу справа",
+            "top-center": "Сверху по центру"
+        },
+        default: "top-left"
+    });
+
+    game.settings.register("scene-loot-spawner", "bannerCustomCoords", {
+        name: "Пользовательские координаты окна добычи",
+        scope: "client",
+        config: false,
+        type: Object,
+        default: null
+    });
+
+    game.settings.register("scene-loot-spawner", "bannerVisibility", {
+        name: "Видимость окна добычи",
+        hint: "Выберите, кто увидит всплывающую карточку при нахождении предмета.",
+        scope: "world",
+        config: true,
+        type: String,
+        choices: {
+            "0": "Только нашедший игрок",
+            "1": "Игрок и Мастер (ДМ)",
+            "2": "Все игроки за столом"
+        },
+        default: "1"
+    });
 });
 
-// --- READY: Инициализация логики ---
-Hooks.once("ready", async () => {
-    const moduleData = game.modules.get("scene-loot-spawner");
-    moduleData.api = moduleData.api || {};
-    moduleData.api.collector = new IngredientCollector();
-    console.log("SLS HAND | Личный коллектор создан");
+// --- SOCKETLIB: Инициализация сокетов ---
+let slsSocket = null;
+function setupSocketlib() {
+    try {
+        const sl = typeof socketlib !== "undefined" ? socketlib : window.socketlib;
+        if (!sl || slsSocket) return;
 
-    if (game.socketlib) {
-        game.socketlib.registerModule("scene-loot-spawner", "forceStopHand", (targetUserId) => {
+        slsSocket = sl.registerModule("scene-loot-spawner");
+        if (!slsSocket) {
+            console.warn("SLS | Socketlib: регистрация отложена (для сокетов может потребоваться перезапуск мира)");
+            return;
+        }
+
+        slsSocket.register("showLootBanner", (data) => LootBannerHud.show(data));
+        slsSocket.register("forceStopHand", (targetUserId) => {
             if (game.user.id === targetUserId) {
-                const collector = game.modules.get("scene-loot-spawner").api.collector;
+                const collector = game.modules.get("scene-loot-spawner")?.api?.collector;
                 if (collector) {
                     collector.stop();
                     ui.notifications.warn("ГМ остановил ваш сбор.");
                 }
             }
         });
+
+        const moduleData = game.modules.get("scene-loot-spawner");
+        if (moduleData) {
+            moduleData.api = moduleData.api || {};
+            moduleData.api.socket = slsSocket;
+        }
+        console.log("SLS | Socketlib успешно зарегистрирован");
+    } catch (err) {
+        console.warn("SLS | Ошибка при регистрации socketlib:", err);
+    }
+}
+
+Hooks.once("socketlib.ready", () => {
+    setupSocketlib();
+});
+
+// --- READY: Инициализация логики ---
+Hooks.once("ready", async () => {
+    // 1. Сначала гарантированно создаем API и личный коллектор
+    const moduleData = game.modules.get("scene-loot-spawner");
+    if (moduleData) {
+        moduleData.api = moduleData.api || {};
+        moduleData.api.collector = new IngredientCollector();
+        moduleData.api.LootBannerHud = LootBannerHud;
+        console.log("SLS HAND | Личный коллектор создан");
     }
 
+    // 2. Инициализируем сокеты
+    setupSocketlib();
+
+    if (game.socket) {
+        game.socket.on("module.scene-loot-spawner", (payload) => {
+            LootBannerHud.handleSocket(payload);
+        });
+    }
+
+    // 3. Гарантированный Core-транспорт сообщений добычи (работает без перезапуска мира)
+    Hooks.on("createChatMessage", (message, options, userId) => {
+        if (userId === game.user.id) return; // Себе уже показали
+
+        const flag = message.flags?.["scene-loot-spawner"];
+        if (flag?.action === "lootBanner" && flag.data) {
+            const vis = flag.visibility ?? 1;
+            if (vis === 1 && !game.user.isGM) return;
+
+            LootBannerHud.show(flag.data);
+
+            if (game.user.isGM) {
+                message.delete().catch(() => {});
+            }
+        }
+    });
+
+    const chatRenderHook = (game.release?.generation ?? 0) >= 13 ? "renderChatMessageHTML" : "renderChatMessage";
+    Hooks.on(chatRenderHook, (message, html) => {
+        if (message.flags?.["scene-loot-spawner"]?.action === "lootBanner") {
+            const el = html instanceof HTMLElement ? html : html[0];
+            if (el) el.style.display = "none";
+        }
+    });
+
+    // 3. Папки для ГМ
     if (game.user.isGM) {
         await _createDefaultActorFolders();
         if (game.settings.get("scene-loot-spawner", "useWorldItems")) {

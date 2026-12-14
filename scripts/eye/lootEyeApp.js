@@ -69,18 +69,38 @@ export class LootEyeApp extends FormApplication {
             const token = tokens.find(t => t.id === this.selectedTokenId);
             if (token && token.actor) {
                 const currency = token.actor.system.currency || { pp: 0, gp: 0, ep: 0, sp: 0, cp: 0 };
+
+                // Фильтрация предметов: исключаем системные действия, навыки (feat), заклинания (spell), расы, классы
+                const excludedTypes = ["feat", "spell", "class", "subclass", "background", "race"];
+                const allowedTypes = ["weapon", "equipment", "consumable", "loot", "tool", "container"];
+                const thmAdapter = game.THM?.systemAdapter || game.THM?.api?.systemAdapter;
+
+                const validItems = token.actor.items.filter(i => {
+                    if (excludedTypes.includes(i.type)) return false;
+                    if (!allowedTypes.includes(i.type)) return false;
+                    if (thmAdapter && typeof thmAdapter.canItemBeInHoard === 'function') {
+                        if (!thmAdapter.canItemBeInHoard(i)) return false;
+                    }
+                    return true;
+                });
+
                 selectedData = {
                     id: token.id,
                     name: token.name,
                     img: token.texture.src,
                     currency: currency,
-                    items: token.actor.items.map(i => ({
-                        id: i.id,
-                        name: i.name,
-                        img: i.img,
-                        quantity: i.system.quantity || 1,
-                        rarity: i.system.rarity || "common"
-                    }))
+                    items: validItems.map(i => {
+                        const rarityVal = typeof i.system?.rarity === 'string'
+                            ? i.system.rarity
+                            : (i.system?.rarity?.value || "common");
+                        return {
+                            id: i.id,
+                            name: i.name,
+                            img: i.img,
+                            quantity: i.system?.quantity || 1,
+                            rarity: rarityVal
+                        };
+                    })
                 };
             }
         }

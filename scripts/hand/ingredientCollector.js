@@ -1,4 +1,5 @@
 import { IngredientGenerator } from "./ingredientGenerator.js";
+import { LootBannerHud } from "./lootBanner.js";
 
 export class IngredientCollector {
     constructor() {
@@ -44,8 +45,9 @@ export class IngredientCollector {
             this.lastTypes = savedState.types || [];
             this.lastRarities = savedState.rarities || ["common", "uncommon", "rare", "veryRare", "legendary"];
             
-            // Если сбор был активен - перезапускаем таймер
+            // Если сбор был активен - перезапускаем таймер (предварительно очищая старый)
             if (this.isActive) {
+                if (this.timer) clearInterval(this.timer);
                 this.timer = setInterval(() => this._tick(), 100);
                 console.log(`SLS HAND | Сбор восстановлен (Прогресс: ${this.collectedCount}/${this.targetCount})`);
             }
@@ -72,6 +74,8 @@ export class IngredientCollector {
         console.log(`SLS HAND | Старт (User: ${game.user.name})`);
         
         // Тик раз в 100мс для плавности
+        if (this.timer) clearInterval(this.timer);
+        this._lastSyncedDecile = Math.floor(this.attemptProgress / 10);
         this.timer = setInterval(() => this._tick(), 100); 
         this._sync();
     }
@@ -93,9 +97,11 @@ export class IngredientCollector {
             this._attemptToFind();
         }
         
-        // Синхронизация реже, чтобы не спамить базу (каждые 10% прогресса)
-        if (Math.floor(this.attemptProgress) % 10 === 0) {
-             this._sync();
+        // Синхронизация реже, чтобы не спамить базу (только при смене десятка процентов)
+        const decile = Math.floor(this.attemptProgress / 10);
+        if (decile !== this._lastSyncedDecile) {
+            this._lastSyncedDecile = decile;
+            this._sync();
         }
     }
 
@@ -117,6 +123,18 @@ export class IngredientCollector {
             
             // 3. Увеличиваем счетчик событий поиска
             this.collectedCount++;
+
+            // 4. Показываем всплывающее RPG-окно добычи
+            const actor = game.user.character;
+            LootBannerHud.broadcast({
+                name: ingredient.name,
+                img: ingredient.img,
+                rarity: ingredient.rarity || "common",
+                qty: qty,
+                actorName: actor?.name || game.user.name,
+                actorImg: actor?.img || game.user.avatar,
+                biome: this.lastBiome
+            });
             
             // ПРОВЕРКА ЗАВЕРШЕНИЯ
             if (this.collectedCount >= this.targetCount) {

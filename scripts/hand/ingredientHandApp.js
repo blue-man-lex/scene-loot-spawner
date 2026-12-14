@@ -1,4 +1,6 @@
 import { IngredientGenerator } from "./ingredientGenerator.js";
+import { IngredientCollector } from "./ingredientCollector.js";
+import { LootBannerHud } from "./lootBanner.js";
 
 /**
  * Окно "Рука Лута" - таймер сбора ингредиентов
@@ -6,7 +8,8 @@ import { IngredientGenerator } from "./ingredientGenerator.js";
 export class IngredientHandApp extends FormApplication {
     constructor(options = {}) {
         super(options);
-        this.myCollector = game.modules.get("scene-loot-spawner").api.collector;
+        const moduleApi = game.modules.get("scene-loot-spawner")?.api;
+        this.myCollector = moduleApi?.collector || new IngredientCollector();
         this.generator = this.myCollector.generator;
         this.watchedUserId = game.user.id;
         this.uiTimer = null;
@@ -101,6 +104,11 @@ export class IngredientHandApp extends FormApplication {
         super.activateListeners(html);
         this._html = html;
 
+        // Назначение положения плашки находок
+        html.find('#sls-calibrate-banner').click(() => {
+            LootBannerHud.startGhostCalibration();
+        });
+
         // Смена игрока (ЕДИНСТВЕННЫЙ случай полного рендера)
         html.find('#user-select').change((e) => {
             this.watchedUserId = e.target.value;
@@ -148,9 +156,12 @@ export class IngredientHandApp extends FormApplication {
 
         if (this.myCollector.isActive && !this.uiTimer) this._startUiUpdate();
 
-        // Hook для фоновых обновлений
-        Hooks.on("updateUser", (user, data) => {
-            if (user.id === this.watchedUserId && data.flags?.["scene-loot-spawner"]?.handState) {
+        // Hook для фоновых обновлений (регистрируем без дублей при перерисовке)
+        if (this._updateUserHookId != null) {
+            Hooks.off("updateUser", this._updateUserHookId);
+        }
+        this._updateUserHookId = Hooks.on("updateUser", (user, data) => {
+            if (this.rendered && user.id === this.watchedUserId && data.flags?.["scene-loot-spawner"]?.handState) {
                 this.updateDynamicElements();
             }
         });
@@ -257,8 +268,13 @@ export class IngredientHandApp extends FormApplication {
         this.render(true);
     }
 
-    close() {
+    close(options = {}) {
         if (this.uiTimer) { clearInterval(this.uiTimer); this.uiTimer = null; }
-        return super.close();
+        if (this._updateUserHookId != null) {
+            Hooks.off("updateUser", this._updateUserHookId);
+            this._updateUserHookId = null;
+        }
+        this._html = null;
+        return super.close(options);
     }
 }

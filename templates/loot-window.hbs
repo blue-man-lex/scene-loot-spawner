@@ -48,11 +48,16 @@
             {{/if}}
             {{#each sources}}
                 {{#if this.valid}}
-                    <span class="source-badge ok"><i class="fas fa-check"></i> {{this.id}}</span>
+                    <span class="source-badge ok" title="Активный компендиум"><i class="fas fa-check"></i> {{this.id}}</span>
                 {{else}}
-                    <span class="source-badge error"><i class="fas fa-times"></i> {{this.id}}</span>
+                    <span class="source-badge error" data-action="remove-source" data-id="{{this.id}}" title="Нажмите, чтобы удалить недействительный источник ({{this.id}})"><i class="fas fa-times"></i> {{this.id}}</span>
                 {{/if}}
             {{/each}}
+            {{#if hasInvalidSources}}
+                <button type="button" class="sls-cleanup-sources-btn" data-action="clean-sources" title="Очистить все недействительные источники">
+                    <i class="fas fa-broom"></i> Очистить битые
+                </button>
+            {{/if}}
         </div>
     </header>
 

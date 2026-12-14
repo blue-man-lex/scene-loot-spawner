@@ -31,59 +31,59 @@
 }
 
 /* --- ФОРМЫ И INPUTS --- */
-.sls-form {
+.sls-window .sls-form {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-.sls-header {
+.sls-window .sls-header {
     background: rgba(0, 0, 0, 0.2);
     padding: 8px;
     border-radius: 5px;
     border: 1px solid #444;
 }
 
-.header-controls {
+.sls-window .header-controls {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 8px;
 }
 
-.sls-header label {
+.sls-window .sls-header label {
     font-weight: bold;
     font-size: 1.1em;
     color: #ffcc00;
 }
 
-.sls-row {
+.sls-window .sls-row {
     display: flex;
     gap: 15px;
     align-items: center;
     margin-bottom: 8px;
 }
 
-.sls-row label {
+.sls-window .sls-row label {
     color: #ccc;
     min-width: 80px;
     font-weight: bold;
 }
 
 /* --- СЕЛЕКТОРЫ В ШАПКЕ --- */
-.tier-selector,
-.max-items-selector {
+.sls-window .tier-selector,
+.sls-window .max-items-selector {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.tier-selector {
+.sls-window .tier-selector {
     flex: 1;
 }
 
-.tier-selector select,
-.max-items-selector select {
+.sls-window .tier-selector select,
+.sls-window .max-items-selector select {
     background: #2a2a2a;
     border: 1px solid #555;
     color: #fff;
@@ -92,27 +92,27 @@
     min-width: 120px;
 }
 
-.tier-selector select {
+.sls-window .tier-selector select {
     flex: 1;
     margin: 0 !important;
 }
 
-.tier-selector select:hover,
-.max-items-selector select:hover {
+.sls-window .tier-selector select:hover,
+.sls-window .max-items-selector select:hover {
     border-color: #ffcc00;
     background: #333;
 }
 
-.tier-selector select:focus,
-.max-items-selector select:focus {
+.sls-window .tier-selector select:focus,
+.sls-window .max-items-selector select:focus {
     outline: none;
     border-color: #ffcc00;
     box-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
 }
 
 /* --- КНОПКИ (Иконки) --- */
-.sls-icon-btn,
-.sls-toggle-btn {
+.sls-window .sls-icon-btn,
+.sls-window .sls-toggle-btn {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid #444;
     color: #888;
@@ -128,21 +128,21 @@
     line-height: 1;
 }
 
-.sls-icon-btn:hover,
-.sls-toggle-btn:hover {
+.sls-window .sls-icon-btn:hover,
+.sls-window .sls-toggle-btn:hover {
     background: #4a1818;
     border-color: #ff4444;
     color: #ffcccc;
     box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
 }
 
-.sls-icon-btn:active,
-.sls-toggle-btn:active {
+.sls-window .sls-icon-btn:active,
+.sls-window .sls-toggle-btn:active {
     transform: scale(0.95);
 }
 
 /* --- ТАБЛИЦА РЕГИОНОВ --- */
-.sls-regions-container {
+.sls-window .sls-regions-container {
     margin-top: 10px;
     max-height: 400px;
     overflow-y: auto;
@@ -150,12 +150,12 @@
     background: #141414;
 }
 
-.sls-table {
+.sls-window .sls-table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.sls-table th {
+.sls-window .sls-table th {
     background: #333;
     color: #fff;
     padding: 8px;
@@ -165,24 +165,24 @@
     z-index: 10;
 }
 
-.sls-table td {
+.sls-window .sls-table td {
     padding: 8px;
     border-bottom: 1px solid #333;
     vertical-align: middle;
 }
 
-.sls-table tr:hover {
+.sls-window .sls-table tr:hover {
     background: rgba(255, 255, 255, 0.05);
 }
 
-.region-name {
+.sls-window .region-name {
     display: flex;
     align-items: center;
     gap: 8px;
     font-weight: bold;
 }
 
-.color-dot {
+.sls-window .color-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
@@ -225,13 +225,13 @@
 }
 
 /* --- ФУТЕР --- */
-.sls-footer {
+.sls-window .sls-footer {
     margin-top: 15px;
     display: flex;
     justify-content: flex-end;
 }
 
-.sls-btn {
+.sls-window .sls-btn {
     background: linear-gradient(180deg, #5c4e38, #3b3223);
     border: 1px solid #1a1a1a;
     color: #fff;
@@ -242,13 +242,13 @@
     font-weight: bold;
 }
 
-.sls-btn:hover {
+.sls-window .sls-btn:hover {
     background: #6e5d42;
     text-shadow: 0 0 5px #ffcc00;
     border-color: #ffcc00;
 }
 
-.sls-empty {
+.sls-window .sls-empty {
     padding: 20px;
     text-align: center;
     color: #777;
@@ -256,7 +256,7 @@
 }
 
 /* --- БЕЙДЖИ ИСТОЧНИКОВ --- */
-.sls-sources-status {
+.sls-window .sls-sources-status {
     display: flex;
     gap: 6px;
     align-items: center;
@@ -265,13 +265,13 @@
     flex-wrap: wrap;
 }
 
-.source-label {
+.sls-window .source-label {
     font-size: 0.85em;
     color: #777;
     margin-right: 5px;
 }
 
-.source-badge {
+.sls-window .source-badge {
     font-size: 0.8em;
     padding: 3px 8px;
     border-radius: 10px;
@@ -284,22 +284,54 @@
     font-weight: 500;
 }
 
-.source-badge.ok {
+.sls-window .source-badge.ok {
     background-color: #2d6a2d;
     border-color: #4b8c4b;
 }
 
-.source-badge.error {
+.sls-window .source-badge.error {
     background-color: #8b0000;
     border-color: #ff4444;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.15s;
 }
 
-.source-badge.world {
+.sls-window .source-badge.error:hover {
+    background-color: #b30000;
+    transform: scale(1.05);
+    box-shadow: 0 0 6px rgba(255, 68, 68, 0.6);
+}
+
+.sls-window .sls-cleanup-sources-btn {
+    background: rgba(139, 0, 0, 0.4);
+    border: 1px solid #ff4444;
+    color: #ffaaaa;
+    border-radius: 10px;
+    padding: 3px 8px;
+    font-size: 0.8em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.2;
+    transition: all 0.2s;
+    height: auto;
+    font-family: inherit;
+}
+
+.sls-window .sls-cleanup-sources-btn:hover {
+    background: #8b0000;
+    color: #fff;
+    border-color: #ff6666;
+    box-shadow: 0 0 6px rgba(255, 68, 68, 0.6);
+}
+
+.sls-window .source-badge.world {
     background-color: #2b4b7c;
     border-color: #4f7cb5;
 }
 
-.source-badge i {
+.sls-window .source-badge i {
     font-size: 0.9em;
 }
 

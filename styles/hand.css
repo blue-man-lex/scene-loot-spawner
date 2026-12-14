@@ -40,7 +40,7 @@
 }
 
 /* ХЕДЕР */
-.v3-header {
+.sls-hand-v3 .v3-header {
     flex: 0 0 45px;
     display: flex;
     justify-content: space-between;
@@ -52,18 +52,18 @@
     margin-bottom: 8px;
 }
 
-.v3-header-left { display: flex; align-items: center; gap: 15px; }
-.v3-title { margin: 0; font-size: 1.1em; color: var(--v3-gold); text-transform: uppercase; border: none; }
+.sls-hand-v3 .v3-header-left { display: flex; align-items: center; gap: 15px; }
+.sls-hand-v3 .v3-title { margin: 0; font-size: 1.1em; color: var(--v3-gold); text-transform: uppercase; border: none; }
 
 /* ТЕМНЫЕ СЕЛЕКТОРЫ */
-.gm-user-switch { display: flex; align-items: center; gap: 6px; background: #222; padding: 2px 8px; border-radius: 5px; border: 1px solid #444; }
-.gm-user-switch select { background: transparent; border: none; color: #fff; font-size: 0.85em; outline: none; }
+.sls-hand-v3 .gm-user-switch { display: flex; align-items: center; gap: 6px; background: #222; padding: 2px 8px; border-radius: 5px; border: 1px solid #444; }
+.sls-hand-v3 .gm-user-switch select { background: transparent; border: none; color: #fff; font-size: 0.85em; outline: none; }
 
-.v3-status { font-size: 0.75em; font-weight: bold; padding: 4px 12px; border-radius: 20px; background: rgba(0,0,0,0.3); border: 1px solid var(--v3-border); color: #777; }
-.v3-status.active { color: var(--v3-green); border-color: var(--v3-green); }
+.sls-hand-v3 .v3-status { font-size: 0.75em; font-weight: bold; padding: 4px 12px; border-radius: 20px; background: rgba(0,0,0,0.3); border: 1px solid var(--v3-border); color: #777; }
+.sls-hand-v3 .v3-status.active { color: var(--v3-green); border-color: var(--v3-green); }
 
 /* КОНТЕНТ */
-.v3-main-content {
+.sls-hand-v3 .v3-main-content {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -72,7 +72,7 @@
 }
 
 /* ПАНЕЛЬ НАСТРОЕК (ТЕМНАЯ) */
-.v3-quick-settings {
+.sls-hand-v3 .v3-quick-settings {
     flex: 0 0 auto;
     display: flex;
     gap: 12px;
@@ -83,11 +83,11 @@
     margin-bottom: 10px;
 }
 
-.v3-field { display: flex; flex-direction: column; flex: 1; gap: 4px; }
-.v3-field.short { flex: 0.3; }
-.v3-field label { font-size: 0.6em; text-transform: uppercase; color: #777; font-weight: bold; }
+.sls-hand-v3 .v3-field { display: flex; flex-direction: column; flex: 1; gap: 4px; }
+.sls-hand-v3 .v3-field.short { flex: 0.3; }
+.sls-hand-v3 .v3-field label { font-size: 0.6em; text-transform: uppercase; color: #777; font-weight: bold; }
 
-.v3-field select, .v3-field input, .gm-user-switch select { 
+.sls-hand-v3 .v3-field select, .sls-hand-v3 .v3-field input, .sls-hand-v3 .gm-user-switch select { 
     background: #1a1a1c !important; 
     color: #eee !important; 
     border: 1px solid #444 !important; 
@@ -97,19 +97,19 @@
 }
 
 /* ФОРСИРУЕМ ТЕМНЫЙ ЦВЕТ ДЛЯ ВЫПАДАЮЩЕГО СПИСКА */
-.v3-field select option, .gm-user-switch select option {
+.sls-hand-v3 .v3-field select option, .sls-hand-v3 .gm-user-switch select option {
     background: #1a1a1c !important;
     color: #eee !important;
 }
 
-.v3-field select:focus, .v3-field input:focus, .gm-user-switch select:focus {
+.sls-hand-v3 .v3-field select:focus, .sls-hand-v3 .v3-field input:focus, .sls-hand-v3 .gm-user-switch select:focus {
     border-color: var(--v3-gold) !important;
     box-shadow: 0 0 5px rgba(255, 204, 0, 0.3) !important;
     outline: none;
 }
 
 /* ВОРКСПЕЙС */
-.v3-workspace {
+.sls-hand-v3 .v3-workspace {
     flex: 1;
     display: flex;
     gap: 10px;
@@ -118,23 +118,23 @@
 }
 
 /* ЛЕВАЯ ПАНЕЛЬ */
-.v3-aside-controls {
+.sls-hand-v3 .v3-aside-controls {
     flex: 0 0 230px;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.v3-card { background: var(--v3-panel); border: 1px solid var(--v3-border); border-radius: 8px; padding: 12px; }
+.sls-hand-v3 .v3-card { background: var(--v3-panel); border: 1px solid var(--v3-border); border-radius: 8px; padding: 12px; }
 
-.v3-progress-card { flex: 0 0 auto; align-items: center; display: flex; flex-direction: column; gap: 12px; }
-.v3-biome-orb-wrap { 
+.sls-hand-v3 .v3-progress-card { flex: 0 0 auto; align-items: center; display: flex; flex-direction: column; gap: 12px; }
+.sls-hand-v3 .v3-biome-orb-wrap { 
     position: relative; 
     width: 110px; 
     height: 110px; 
     margin-bottom: 5px;
 }
-.v3-biome-img { 
+.sls-hand-v3 .v3-biome-img { 
     width: 100%; 
     height: 100%; 
     border-radius: 50%; 
@@ -144,7 +144,7 @@
     z-index: 2;
 }
 
-.v3-orb-glow { 
+.sls-hand-v3 .v3-orb-glow { 
     position: absolute; 
     top: -10px; left: -10px; right: -10px; bottom: -10px; 
     border-radius: 50%; 
@@ -159,7 +159,7 @@
     50% { transform: scale(1.1); opacity: 0.7; }
 }
 
-.v3-progress-bar { 
+.sls-hand-v3 .v3-progress-bar { 
     width: 100%; 
     height: 12px; 
     background: #000; 
@@ -170,7 +170,7 @@
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
 }
 
-.v3-progress-bar .fill { 
+.sls-hand-v3 .v3-progress-bar .fill { 
     height: 100%; 
     background: linear-gradient(90deg, #1565c0, #42a5f5, #1565c0); 
     background-size: 200% 100%;
@@ -183,7 +183,7 @@
     100% { background-position: -100% 0%; }
 }
 
-.v3-progress-labels { 
+.sls-hand-v3 .v3-progress-labels { 
     display: flex; 
     justify-content: space-between; 
     font-size: 0.85em; 
@@ -193,21 +193,21 @@
     text-shadow: 0 0 5px rgba(0,0,0,0.5);
 }
 
-.v3-action-buttons { display: flex; gap: 8px; width: 100%; }
-.v3-action-btn { border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; padding: 8px; }
-.v3-action-btn.start { flex: 1; background: linear-gradient(135deg, #2e7d32, #1b5e20); font-size: 0.9em; }
-.v3-action-btn.stop { flex: 1; background: linear-gradient(135deg, #c62828, #b71c1c); font-size: 0.9em; }
-.v3-action-btn.reset { flex: 0 0 45px; background: #333; }
-.v3-action-btn:hover { filter: brightness(1.2); }
+.sls-hand-v3 .v3-action-buttons { display: flex; gap: 8px; width: 100%; }
+.sls-hand-v3 .v3-action-btn { border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; padding: 8px; }
+.sls-hand-v3 .v3-action-btn.start { flex: 1; background: linear-gradient(135deg, #2e7d32, #1b5e20); font-size: 0.9em; }
+.sls-hand-v3 .v3-action-btn.stop { flex: 1; background: linear-gradient(135deg, #c62828, #b71c1c); font-size: 0.9em; }
+.sls-hand-v3 .v3-action-btn.reset { flex: 0 0 45px; background: #333; }
+.sls-hand-v3 .v3-action-btn:hover { filter: brightness(1.2); }
 
 /* ФИЛЬТРЫ */
-.v3-filters-card { flex: 1; overflow-y: auto; }
-.v3-sec-label { display: block; font-size: 0.7em; color: var(--v3-gold); font-weight: bold; margin-bottom: 6px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 3px; }
-.v3-checkbox-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 12px; }
-.v3-checkbox-grid label { display: flex; align-items: center; gap: 8px; font-size: 0.8em; cursor: pointer; }
+.sls-hand-v3 .v3-filters-card { flex: 1; overflow-y: auto; }
+.sls-hand-v3 .v3-sec-label { display: block; font-size: 0.7em; color: var(--v3-gold); font-weight: bold; margin-bottom: 6px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 3px; }
+.sls-hand-v3 .v3-checkbox-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 12px; }
+.sls-hand-v3 .v3-checkbox-grid label { display: flex; align-items: center; gap: 8px; font-size: 0.8em; cursor: pointer; }
 
 /* ПРАВАЯ ПАНЕЛЬ - СЕТКИ */
-.v3-data-columns {
+.sls-hand-v3 .v3-data-columns {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -216,13 +216,13 @@
     overflow: hidden;
 }
 
-.v3-list-card { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-.v3-available { flex: 1.6; }
-.v3-inventory { flex: 1; }
+.sls-hand-v3 .v3-list-card { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.sls-hand-v3 .v3-available { flex: 1.6; }
+.sls-hand-v3 .v3-inventory { flex: 1; }
 
-.v3-box-header { margin: 0 0 8px 0; font-size: 0.75em; color: var(--v3-gold); text-transform: uppercase; opacity: 0.8; }
+.sls-hand-v3 .v3-box-header { margin: 0 0 8px 0; font-size: 0.75em; color: var(--v3-gold); text-transform: uppercase; opacity: 0.8; }
 
-.v3-grid-scroll-area {
+.sls-hand-v3 .v3-grid-scroll-area {
     flex: 1;
     overflow-y: auto;
     background: rgba(0,0,0,0.3);
@@ -231,13 +231,13 @@
     border: 1px solid rgba(255,255,255,0.03);
 }
 
-.v3-items-grid {
+.sls-hand-v3 .v3-items-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
     gap: 10px;
 }
 
-.v3-grid-item {
+.sls-hand-v3 .v3-grid-item {
     position: relative;
     aspect-ratio: 1;
     background: rgba(0,0,0,0.5);
@@ -250,10 +250,10 @@
     transition: transform 0.1s;
 }
 
-.v3-grid-item:hover { transform: scale(1.05); z-index: 10; border-color: #777; }
-.v3-grid-item img { width: 100%; height: 100%; border-radius: 6px; display: block; object-fit: cover; }
+.sls-hand-v3 .v3-grid-item:hover { transform: scale(1.05); z-index: 10; border-color: #777; }
+.sls-hand-v3 .v3-grid-item img { width: 100%; height: 100%; border-radius: 6px; display: block; object-fit: cover; }
 
-.v3-item-badge {
+.sls-hand-v3 .v3-item-badge {
     position: absolute;
     bottom: -3px; right: -3px;
     padding: 2px 6px;
@@ -267,27 +267,355 @@
     letter-spacing: -0.5px;
 }
 
-.v3-item-badge.chance { background: var(--v3-green); border: 1px solid rgba(255,255,255,0.2); }
-.v3-item-badge.qty { 
+.sls-hand-v3 .v3-item-badge.chance { background: var(--v3-green); border: 1px solid rgba(255,255,255,0.2); }
+.sls-hand-v3 .v3-item-badge.qty { 
     background: var(--v3-blue); 
     border: 1px solid rgba(255,255,255,0.3);
     box-shadow: 0 0 8px rgba(74, 158, 255, 0.4), 0 2px 4px rgba(0,0,0,0.8);
 }
 
 /* РАМКИ РЕДКОСТИ (КАК В THM) */
-.v3-grid-item.rarity-glow-uncommon { border-color: var(--v3-green) !important; box-shadow: inset 0 0 5px rgba(76, 175, 80, 0.3); }
-.v3-grid-item.rarity-glow-rare { border-color: var(--v3-blue) !important; box-shadow: inset 0 0 5px rgba(74, 158, 255, 0.3); }
-.v3-grid-item.rarity-glow-veryRare { border-color: var(--v3-purple) !important; box-shadow: inset 0 0 5px rgba(155, 89, 182, 0.3); }
-.v3-grid-item.rarity-glow-legendary { border-color: var(--v3-legendary) !important; box-shadow: inset 0 0 8px rgba(243, 156, 18, 0.4); }
+.sls-hand-v3 .v3-grid-item.rarity-glow-uncommon { border-color: var(--v3-green) !important; box-shadow: inset 0 0 5px rgba(76, 175, 80, 0.3); }
+.sls-hand-v3 .v3-grid-item.rarity-glow-rare { border-color: var(--v3-blue) !important; box-shadow: inset 0 0 5px rgba(74, 158, 255, 0.3); }
+.sls-hand-v3 .v3-grid-item.rarity-glow-veryRare { border-color: var(--v3-purple) !important; box-shadow: inset 0 0 5px rgba(155, 89, 182, 0.3); }
+.sls-hand-v3 .v3-grid-item.rarity-glow-legendary { border-color: var(--v3-legendary) !important; box-shadow: inset 0 0 8px rgba(243, 156, 18, 0.4); }
 
 /* Скроллбары */
-.v3-grid-scroll-area::-webkit-scrollbar { width: 4px; }
-.v3-grid-scroll-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+.sls-hand-v3 .v3-grid-scroll-area::-webkit-scrollbar { width: 4px; }
+.sls-hand-v3 .v3-grid-scroll-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
 
-.glow-forest { background: var(--v3-green); box-shadow: 0 0 20px var(--v3-green); }
-.glow-mountain { background: #b0bec5; box-shadow: 0 0 20px #b0bec5; }
-.glow-swamp { background: #795548; box-shadow: 0 0 20px #795548; }
-.glow-desert { background: #ffb300; box-shadow: 0 0 20px #ffb300; }
-.glow-tundra { background: #81d4fa; box-shadow: 0 0 20px #81d4fa; }
-.glow-ocean { background: #1e88e5; box-shadow: 0 0 20px #1e88e5; }
-.readonly { opacity: 0.6; pointer-events: none; }
+.sls-hand-v3 .glow-forest { background: var(--v3-green); box-shadow: 0 0 20px var(--v3-green); }
+.sls-hand-v3 .glow-mountain { background: #b0bec5; box-shadow: 0 0 20px #b0bec5; }
+.sls-hand-v3 .glow-swamp { background: #795548; box-shadow: 0 0 20px #795548; }
+.sls-hand-v3 .glow-desert { background: #ffb300; box-shadow: 0 0 20px #ffb300; }
+.sls-hand-v3 .glow-tundra { background: #81d4fa; box-shadow: 0 0 20px #81d4fa; }
+.sls-hand-v3 .glow-ocean { background: #1e88e5; box-shadow: 0 0 20px #1e88e5; }
+.sls-hand-v3 .readonly { opacity: 0.6; pointer-events: none; }
+
+/* ==============================================
+ * RPG LOOT BANNER HUD NOTIFICATIONS
+ * ============================================== */
+#sls-loot-banner-container {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    max-width: 380px;
+    transition: all 0.3s ease;
+}
+
+/* Позиционирование с учетом панелей интерфейса Foundry */
+#sls-loot-banner-container.sls-banner-pos-top-left {
+    top: 20px;
+    left: 75px; /* Отступ от левой панели инструментов #controls (ширина ~55px) */
+    align-items: flex-start;
+}
+
+#sls-loot-banner-container.sls-banner-pos-top-right {
+    top: 20px;
+    right: 320px; /* Отступ от правого сайдбара #sidebar (ширина ~300px) */
+    align-items: flex-end;
+}
+
+#sls-loot-banner-container.sls-banner-pos-bottom-center {
+    bottom: 80px; /* Над макросами хотбара #hotbar */
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+}
+
+#sls-loot-banner-container.sls-banner-pos-bottom-right {
+    bottom: 80px;
+    right: 320px;
+    align-items: flex-end;
+}
+
+#sls-loot-banner-container.sls-banner-pos-top-center {
+    top: 60px; /* Под навигацией сцен #navigation */
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+}
+
+#sls-loot-banner-container.sls-banner-pos-custom {
+    transform: none;
+    align-items: flex-start;
+}
+
+/* Карточка добычи */
+.sls-loot-card {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(18, 18, 22, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(0, 0, 0, 0.5);
+    color: #e0e0e0;
+    font-family: 'Signika', sans-serif;
+    min-width: 300px;
+    max-width: 380px;
+    box-sizing: border-box;
+    position: relative;
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sls-loot-card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.sls-loot-card.fade-out {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+    pointer-events: none;
+}
+
+/* Иконка предмета */
+.sls-loot-card .sls-card-img-wrap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid #555;
+    background: #000;
+}
+
+.sls-loot-card .sls-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Тело карточки */
+.sls-loot-card .sls-card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sls-loot-card .sls-card-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.sls-loot-card .sls-card-title {
+    font-size: 1.05em;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sls-loot-card .sls-card-qty {
+    font-size: 0.9em;
+    font-weight: 800;
+    color: #ffcc00;
+    background: rgba(255, 204, 0, 0.15);
+    padding: 1px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 204, 0, 0.4);
+    flex-shrink: 0;
+}
+
+.sls-loot-card .sls-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.78em;
+    color: #aaa;
+}
+
+.sls-loot-card .sls-card-actor, .sls-loot-card .sls-card-biome {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sls-loot-card .sls-card-actor i {
+    color: #4a9eff;
+}
+
+.sls-loot-card .sls-biome-mini {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sls-loot-card .sls-card-rarity-badge {
+    font-size: 0.7em;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+/* Кнопка закрытия */
+.sls-loot-card .sls-card-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 0.8em;
+    cursor: pointer;
+    padding: 2px 5px;
+    line-height: 1;
+    border-radius: 3px;
+    transition: color 0.15s, background 0.15s;
+}
+
+.sls-loot-card .sls-card-close:hover {
+    color: #ff5555;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Редкости (Рамки и цвета) */
+.sls-loot-card.rarity-common {
+    border-color: #666;
+}
+.sls-loot-card.rarity-common .sls-card-img-wrap { border-color: #777; }
+.sls-loot-card.rarity-common .sls-card-rarity-badge { color: #aaa; }
+
+.sls-loot-card.rarity-uncommon {
+    border-color: #4CAF50;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(76, 175, 80, 0.25);
+}
+.sls-loot-card.rarity-uncommon .sls-card-img-wrap { border-color: #4CAF50; }
+.sls-loot-card.rarity-uncommon .sls-card-title { color: #81c784; }
+.sls-loot-card.rarity-uncommon .sls-card-rarity-badge { color: #4CAF50; }
+
+.sls-loot-card.rarity-rare {
+    border-color: #4a9eff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 15px rgba(74, 158, 255, 0.3);
+}
+.sls-loot-card.rarity-rare .sls-card-img-wrap { border-color: #4a9eff; }
+.sls-loot-card.rarity-rare .sls-card-title { color: #90caf9; }
+.sls-loot-card.rarity-rare .sls-card-rarity-badge { color: #4a9eff; }
+
+.sls-loot-card.rarity-veryRare {
+    border-color: #9b59b6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 18px rgba(155, 89, 182, 0.35);
+}
+.sls-loot-card.rarity-veryRare .sls-card-img-wrap { border-color: #9b59b6; }
+.sls-loot-card.rarity-veryRare .sls-card-title { color: #ce93d8; }
+.sls-loot-card.rarity-veryRare .sls-card-rarity-badge { color: #ba68c8; }
+
+.sls-loot-card.rarity-legendary, .sls-loot-card.rarity-artifact {
+    border-color: #f39c12;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 22px rgba(243, 156, 18, 0.45);
+}
+.sls-loot-card.rarity-legendary .sls-card-img-wrap, .sls-loot-card.rarity-artifact .sls-card-img-wrap {
+    border-color: #f39c12;
+}
+.sls-loot-card.rarity-legendary .sls-card-title, .sls-loot-card.rarity-artifact .sls-card-title {
+    color: #ffcc00;
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+}
+.sls-loot-card.rarity-legendary .sls-card-rarity-badge, .sls-loot-card.rarity-artifact .sls-card-rarity-badge {
+    color: #f39c12;
+}
+
+/* ==============================================
+ * ИНТЕРАКТИВНЫЙ РЕЖИМ: ПРИЗРАК ПОЗИЦИИ (DRAG & DROP)
+ * ============================================== */
+#sls-banner-ghost {
+    position: fixed;
+    z-index: 100000;
+    cursor: grab;
+    user-select: none;
+    border: 2px dashed #f39c12;
+    background: rgba(18, 18, 22, 0.95);
+    box-shadow: 0 0 25px rgba(243, 156, 18, 0.5), inset 0 0 15px rgba(243, 156, 18, 0.2);
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+#sls-banner-ghost.is-dragging {
+    cursor: grabbing;
+    opacity: 0.85 !important;
+    box-shadow: 0 0 35px rgba(243, 156, 18, 0.8), inset 0 0 20px rgba(243, 156, 18, 0.4);
+    transform: scale(1.02) !important;
+}
+
+#sls-banner-ghost .sls-ghost-drag-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    color: #ffcc00;
+    cursor: grab;
+    padding: 0 2px;
+}
+
+#sls-banner-ghost .sls-ghost-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+#sls-banner-ghost .sls-ghost-btn {
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 0.75em;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid transparent;
+    line-height: 1.2;
+    transition: all 0.15s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#sls-banner-ghost .sls-ghost-btn.save {
+    background: #2e7d32;
+    border-color: #4caf50;
+    color: #fff;
+}
+#sls-banner-ghost .sls-ghost-btn.save:hover {
+    background: #388e3c;
+    box-shadow: 0 0 6px rgba(76, 175, 80, 0.7);
+}
+
+#sls-banner-ghost .sls-ghost-btn.reset {
+    background: #c62828;
+    border-color: #ef5350;
+    color: #fff;
+}
+#sls-banner-ghost .sls-ghost-btn.reset:hover {
+    background: #d32f2f;
+    box-shadow: 0 0 6px rgba(239, 83, 80, 0.7);
+}
+
+#sls-banner-ghost .sls-ghost-btn.cancel {
+    background: #37474f;
+    border-color: #78909c;
+    color: #fff;
+}
+#sls-banner-ghost .sls-ghost-btn.cancel:hover {
+    background: #455a64;
+}

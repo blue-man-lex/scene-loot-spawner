@@ -15,7 +15,10 @@
             </div>
             {{/if}}
         </div>
-        <div class="v3-header-right">
+        <div class="v3-header-right" style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" id="sls-calibrate-banner" class="v3-status" title="Настроить положение плашки находок на экране (перетащить призрак)" style="cursor: pointer; background: rgba(255,204,0,0.1); border-color: rgba(255,204,0,0.3); color: #ffcc00; display: inline-flex; align-items: center; gap: 4px;">
+                <i class="fas fa-arrows-alt"></i> Позиция
+            </button>
             <div id="collection-status" class="v3-status {{#if isCollecting}}active{{/if}}">
                 {{#if isCollecting}}
                     <i class="fas fa-sync fa-spin"></i> Сбор активен

@@ -68,6 +68,38 @@ export class SceneLootApp extends FormApplication {
             this.render(true);
         });
 
+        // 1.6. Удаление одиночного недействительного источника
+        html.find('.source-badge.error[data-action="remove-source"]').click(async (event) => {
+            event.preventDefault();
+            const packId = event.currentTarget.dataset.id;
+            if (!packId) return;
+
+            const currentSources = game.settings.get("scene-loot-spawner", "lootSources") || [];
+            const sourceIds = Array.isArray(currentSources) ? currentSources : currentSources.split(",").map(s => s.trim()).filter(s => s.length > 0);
+            
+            const updated = sourceIds.filter(id => id !== packId && !id.startsWith(`${packId}:`));
+            await game.settings.set("scene-loot-spawner", "lootSources", updated);
+            
+            ui.notifications.info(`SLS | Источник "${packId}" удален.`);
+            this.render(true);
+        });
+
+        // 1.7. Очистка всех недействительных источников (метла)
+        html.find('[data-action="clean-sources"]').click(async (event) => {
+            event.preventDefault();
+            const currentSources = game.settings.get("scene-loot-spawner", "lootSources") || [];
+            const sourceIds = Array.isArray(currentSources) ? currentSources : currentSources.split(",").map(s => s.trim()).filter(s => s.length > 0);
+
+            const updated = sourceIds.filter(id => {
+                const packId = id.includes(":") ? id.split(":")[0] : id;
+                return game.packs.has(packId);
+            });
+
+            await game.settings.set("scene-loot-spawner", "lootSources", updated);
+            ui.notifications.info("SLS | Все недействительные источники очищены.");
+            this.render(true);
+        });
+
         // 2. МГНОВЕННОЕ СОХРАНЕНИЕ при любом изменении
         html.find('select, input[type="checkbox"], input[type="number"]').change(async (event) => {
             const input = event.currentTarget;
@@ -166,6 +198,7 @@ export class SceneLootApp extends FormApplication {
 
         const regions = scene.regions ? scene.regions.contents : [];
         const sourcesStatus = this._getSourceStatus();
+        const hasInvalidSources = sourcesStatus.some(s => !s.valid);
         const useWorldItems = game.settings.get("scene-loot-spawner", "useWorldItems");
         const savedTier = game.user.getFlag("scene-loot-spawner", "lastTier") || "1-4";
 
@@ -229,6 +262,7 @@ export class SceneLootApp extends FormApplication {
             rows: rows,
             hasRegions: rows.length > 0,
             sources: sourcesStatus,
+            hasInvalidSources: hasInvalidSources,
             useWorldItems: useWorldItems,
             toggleButtonIcon: shouldShowChecked ? "fa-check-square" : "fa-square",
             toggleButtonTitle: shouldShowChecked ? "Снять все" : "Выбрать все"
